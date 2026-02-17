@@ -43,22 +43,22 @@ struct DangerVerify {
             printJSON([
                 "mount_point": mountPoint,
                 "errno": err,
-                "error": String(cString: strerror(err)),
+                "error": String(cString: strerror(err))
             ] as [String: Any])
             exit(2)
         }
 
-        let f = buf.f_flags
+        let flags = buf.f_flags
         printJSON([
             "mount_point": mountPoint,
-            "raw_flags": f,
+            "raw_flags": flags,
             "flags": [
-                "MNT_RDONLY": (f & UInt32(MNT_RDONLY)) != 0,
-                "MNT_NOEXEC": (f & UInt32(MNT_NOEXEC)) != 0,
-                "MNT_NOSUID": (f & UInt32(MNT_NOSUID)) != 0,
-                "MNT_NODEV": (f & UInt32(MNT_NODEV)) != 0,
-                "MNT_DONTBROWSE": (f & UInt32(MNT_DONTBROWSE)) != 0,
-            ] as [String: Bool],
+                "MNT_RDONLY": (flags & UInt32(MNT_RDONLY)) != 0,
+                "MNT_NOEXEC": (flags & UInt32(MNT_NOEXEC)) != 0,
+                "MNT_NOSUID": (flags & UInt32(MNT_NOSUID)) != 0,
+                "MNT_NODEV": (flags & UInt32(MNT_NODEV)) != 0,
+                "MNT_DONTBROWSE": (flags & UInt32(MNT_DONTBROWSE)) != 0
+            ] as [String: Bool]
         ] as [String: Any])
     }
 
@@ -74,7 +74,7 @@ struct DangerVerify {
                 "errno": Int(ENOENT),
                 "error": "ENOENT",
                 "description": "test binary not found",
-                "noexec_enforced": false,
+                "noexec_enforced": false
             ] as [String: Any])
             exit(2)
         }
@@ -96,7 +96,7 @@ struct DangerVerify {
                 "errno": 0,
                 "error": "SUCCESS",
                 "description": "binary executed — noexec NOT enforced",
-                "noexec_enforced": false,
+                "noexec_enforced": false
             ] as [String: Any])
         } else {
             printJSON([
@@ -104,7 +104,7 @@ struct DangerVerify {
                 "errno": Int(ret),
                 "error": errnoName(ret),
                 "description": String(cString: strerror(ret)),
-                "noexec_enforced": ret == EACCES,
+                "noexec_enforced": ret == EACCES
             ] as [String: Any])
         }
     }

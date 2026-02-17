@@ -9,6 +9,6 @@ let package = Package(
         .executableTarget(
             name: "danger-verify",
             path: "Sources"
-        ),
+        )
     ]
 )
