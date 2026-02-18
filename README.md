@@ -64,7 +64,21 @@ $ danger-verify exectest /Volumes/danger/.vault-test-exec
 | 1 | Usage error (wrong arguments) |
 | 2 | Runtime error (syscall failed, file not found) |
 
-## Build and install
+## Install
+
+### From a release
+
+Download the binary from the
+[latest release](https://github.com/0xmachos/danger-verify/releases/latest)
+and verify its build attestation:
+
+```sh
+gh release download --repo 0xmachos/danger-verify --pattern 'danger-verify' --dir /tmp/danger-verify
+gh attestation verify /tmp/danger-verify/danger-verify --repo 0xmachos/danger-verify
+sudo install -m 755 /tmp/danger-verify/danger-verify /usr/local/bin/danger-verify
+```
+
+### From source
 
 Requires Xcode Command Line Tools.
 
@@ -73,7 +87,7 @@ swift build -c release
 sudo install -m 755 .build/release/danger-verify /usr/local/bin/danger-verify
 ```
 
-Or via [bittersweet](https://github.com/0xmachos/dotfiles):
+### Via [bittersweet](https://github.com/0xmachos/dotfiles)
 
 ```sh
 bittersweet danger-verify
