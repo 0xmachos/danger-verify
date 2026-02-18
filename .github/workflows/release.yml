@@ -3,9 +3,16 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish (e.g. v0.2.0)'
+        required: true
+        type: string
 
 jobs:
-  release:
+  build:
+    if: github.event_name == 'push'
     runs-on: macos-15
     permissions:
       id-token: write
@@ -22,7 +29,18 @@ jobs:
         with:
           subject-path: .build/release/danger-verify
 
-      - name: Create GitHub Release
+      - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" .build/release/danger-verify --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" .build/release/danger-verify --generate-notes --draft
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${{ inputs.tag }}" --draft=false --repo "$GITHUB_REPOSITORY"
