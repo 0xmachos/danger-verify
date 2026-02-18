@@ -18,6 +18,14 @@ jobs:
       - name: Build (Release)
         run: swift build -c release -Xswiftc -warnings-as-errors
 
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Test
+        run: swift test -Xswiftc -warnings-as-errors
+
   lint:
     runs-on: macos-15
     steps:

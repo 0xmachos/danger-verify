@@ -9,6 +9,11 @@ let package = Package(
         .executableTarget(
             name: "danger-verify",
             path: "Sources"
+        ),
+        .testTarget(
+            name: "DangerVerifyTests",
+            path: "Tests",
+            exclude: ["Fixtures"]
         )
     ]
 )
