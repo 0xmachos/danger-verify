@@ -18,6 +18,33 @@ jobs:
       - name: Build (Release)
         run: swift build -c release -Xswiftc -warnings-as-errors
 
+      - name: Upload release binary
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: danger-verify
+          path: .build/release/danger-verify
+          if-no-files-found: error
+
+  attest:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: macos-15
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - name: Download release binary
+        uses: actions/download-artifact@v4
+        with:
+          name: danger-verify
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: danger-verify
+
   test:
     runs-on: macos-15
     steps:
