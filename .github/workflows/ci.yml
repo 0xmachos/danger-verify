@@ -20,7 +20,7 @@ jobs:
 
       - name: Upload release binary
         if: github.event_name == 'push'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: danger-verify
           path: .build/release/danger-verify
